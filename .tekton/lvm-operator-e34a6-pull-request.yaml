@@ -228,17 +228,20 @@ spec:
     - name: run-opm-command
       params:
       - name: SOURCE_ARTIFACT
-        value: $(tasks.fbc-inject-lifecycle.results.SOURCE_ARTIFACT)
+        value: $(tasks.catalog-template-merge.results.SCRIPT_ARTIFACT)
       - name: ociStorage
         value: $(params.output-image).opm
       - name: ociArtifactExpiresAfter
         value: $(params.image-expires-after)
       - name: OPM_ARGS
-        value: []
+        value:
+        - $(params.opm_args)
       - name: OPM_OUTPUT_PATH
-        value: ""
+        value: $(params.catalog-output-path)
       - name: IDMS_PATH
-        value: ""
+        value: $(params.idms_path)
+      - name: FILE_TO_UPDATE_PULLSPEC
+        value: $(params.catalog-output-path)
       runAfter:
       - fbc-inject-lifecycle
       taskRef:
