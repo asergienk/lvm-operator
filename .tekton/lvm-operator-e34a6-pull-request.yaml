@@ -225,6 +225,31 @@ spec:
         - name: kind
           value: task
         resolver: bundles
+    - name: catalog-template-merge
+      params:
+      - name: ociStorage
+        value: $(params.output-image).script
+      - name: ociArtifactExpiresAfter
+        value: $(params.image-expires-after)
+      - name: SCRIPT_RUNNER_IMAGE
+        value: $(params.catalog-patch-image)
+      - name: SCRIPT
+        value: $(params.catalog-template-merge-script)
+      - name: HERMETIC
+        value: $(params.hermetic)
+      - name: SOURCE_ARTIFACT
+        value: $(tasks.fbc-inject-lifecycle.results.SOURCE_ARTIFACT)
+      runAfter:
+      - fbc-inject-lifecycle
+      taskRef:
+        params:
+        - name: name
+          value: run-script-oci-ta
+        - name: bundle
+          value: quay.io/konflux-ci/tekton-catalog/task-run-script-oci-ta:0.1.4@sha256:59dc97a6a9bd791c675600833c51c3af20709e3927df7fb34779b25654c1ce57
+        - name: kind
+          value: task
+        resolver: bundles
     - name: run-opm-command
       params:
       - name: SOURCE_ARTIFACT
