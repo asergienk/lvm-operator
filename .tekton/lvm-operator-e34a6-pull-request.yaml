@@ -122,6 +122,10 @@ spec:
       description: Array of --build-arg values ("arg=value" strings) for buildah
       name: build-args
       type: array
+    - name: idms_path
+      type: string
+      default: ".tekton/images-mirror-set.yaml"
+      description: The path to the IDMS configuration for building the catalog
     - default: ""
       description: Path to a file with build arguments for buildah, see https://www.mankier.com/1/buildah-build#--build-arg-file
       name: build-args-file
